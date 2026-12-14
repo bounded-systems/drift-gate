@@ -88,7 +88,7 @@ jobs:
     # (`mint attest`), and this change is about the workflow's ordering, not about
     # moving drift-gate's provenance onto three minors of unrelated mint changes.
     # version.yml is on v0.3.1 too. Bump both together when mint tags.
-    uses: bounded-systems/mint/.github/workflows/release-provenance.yml@d8d6782ec4970b6ec4f027fedbce76202bfc79b9 # mint main @ #30
+    uses: bounded-systems/mint/.github/workflows/release-provenance.yml@91a938d0608843f427807066afbbf85e1715f23b # mint main @ #30
     with:
       ref: v0.3.1
       assets-artifact: release-binaries
