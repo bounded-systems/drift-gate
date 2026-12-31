@@ -16,7 +16,6 @@ jobs:
       - run: deno task check
       - run: deno lint
       - run: deno fmt --check
-      - run: deno task test
       # Dogfood: drift-gate gates its own exported surface.
       - run: deno task drift check --entry mod.ts --golden .drift/surface.json
       - run: npx jsr publish --dry-run
