@@ -1,6 +1,7 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@bounded-systems/seam-check@0.1": "0.1.0",
     "jsr:@bounded-systems/verbspec@~0.3.1": "0.3.1",
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
@@ -8,6 +9,9 @@
     "npm:zod@^4.4.3": "4.4.3"
   },
   "jsr": {
+    "@bounded-systems/seam-check@0.1.0": {
+      "integrity": "3a8358849a7db5fc15f33bcae6c386733d695f2971e79a6fa5fa408e303f92e5"
+    },
     "@bounded-systems/verbspec@0.3.1": {
       "integrity": "993d7b588363ed8817f7a7ea6c8d2ddb17138f61f87659041705759b4a1ae063",
       "dependencies": [
@@ -86,6 +90,7 @@
   },
   "workspace": {
     "dependencies": [
+      "jsr:@bounded-systems/seam-check@0.1",
       "jsr:@bounded-systems/verbspec@~0.3.1",
       "jsr:@std/assert@1",
       "npm:ts-morph@28",
