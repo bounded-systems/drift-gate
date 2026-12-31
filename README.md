@@ -14,7 +14,8 @@ Two checks:
 - **descriptor** (opt-in — the bounded-systems convention): a repo's
   `trellis.json` `descriptor.proof.claims[]` verified against the git-blob-hash
   pins in its generated README claims table. Repos without the convention are
-  **skipped**, never failed — so `drift` is useful on any codebase.
+  **skipped**, never failed — so `drift` is useful on any codebase. A
+  `trellis.json` that is there but cannot be read or parsed fails.
 
 The golden is the pin: an intentional API change is acknowledged by regenerating
 it and committing the reviewable diff.

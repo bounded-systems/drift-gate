@@ -15,16 +15,19 @@ async function exists(p: string): Promise<boolean> {
   }
 }
 
-/** Read `descriptor.proof.claims[]` from a trellis.json, or null if absent/malformed. */
+/**
+ * Read `descriptor.proof.claims[]` from a trellis.json, or null if the file or
+ * the claims are absent. Throws if the file is there but cannot be read or parsed.
+ */
 export async function readTrellisClaims(
   trellisPath: string,
 ): Promise<Claim[] | null> {
-  if (!(await exists(trellisPath))) return null;
   let parsed: unknown;
   try {
     parsed = JSON.parse(await Deno.readTextFile(trellisPath));
-  } catch {
-    return null;
+  } catch (e) {
+    if (e instanceof Deno.errors.NotFound) return null;
+    throw e;
   }
   // deno-lint-ignore no-explicit-any
   const claims = (parsed as any)?.descriptor?.proof?.claims;
@@ -80,7 +83,18 @@ export async function checkDescriptor(
   const trellisRel = opts.trellis ?? "trellis.json";
   const readmeRel = opts.readme ?? "README.md";
 
-  const claims = await readTrellisClaims(`${root}/${trellisRel}`);
+  let claims: Claim[] | null;
+  try {
+    claims = await readTrellisClaims(`${root}/${trellisRel}`);
+  } catch (e) {
+    const reason = e instanceof Error ? e.message : String(e);
+    return {
+      name: "descriptor",
+      ok: false,
+      failures: [`${trellisRel} could not be read: ${reason}`],
+      notes: [],
+    };
+  }
   if (claims === null) {
     return {
       name: "descriptor",
